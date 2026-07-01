@@ -1,0 +1,31 @@
+services:
+    music-assistant:
+        image: ghcr.io/music-assistant/server:latest
+        container_name: music-assistant
+        environment:
+            - TZ=${TIMEZONE:-Etc/UTC}
+        volumes:
+            - "${COMMON_STORAGE?error}/config/music-assistant:/data"
+            - "${COMMON_STORAGE?error}/data/media/music:/music:ro"
+        restart: unless-stopped
+        network_mode: "host"
+
+    music-assistant-proxy:
+        image: nginx:alpine
+        container_name: music-assistant-proxy
+        volumes:
+            - ./music-assistant.nginx.conf:/etc/nginx/conf.d/default.conf
+        networks:
+            - traefik-net
+        extra_hosts:
+            - "host.docker.internal:host-gateway"
+        labels:
+            - "traefik.enable=true"
+            - "traefik.http.routers.music-assistant.rule=Host(`music.${MAIN_ENDPOINT?error}`)"
+            - "traefik.http.routers.music-assistant.entrypoints=web"
+            - "traefik.http.services.music-assistant.loadbalancer.server.port=80"
+            - "traefik.docker.network=traefik-net"
+
+networks:
+    traefik-net:
+        external: true
