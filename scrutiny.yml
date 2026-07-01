@@ -25,7 +25,7 @@ services:
             - "traefik.http.routers.scrutiny.entrypoints=web"
             - "traefik.http.services.scrutiny.loadbalancer.server.port=8080"
             - "traefik.docker.network=traefik-net"
-        restart: unless-stopped
+        restart: on-failure
         networks:
             - traefik-net
 

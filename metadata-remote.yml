@@ -9,7 +9,7 @@ services:
             - "8338:8338"
         volumes:
             - "${COMMON_STORAGE?error}/data/media/music:/music"
-        restart: unless-stopped
+        restart: on-failure
         labels:
             - "traefik.enable=true"
             - "traefik.http.routers.metadata-remote.rule=Host(`mdrm.${MAIN_ENDPOINT?error}`)"

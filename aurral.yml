@@ -2,7 +2,7 @@ services:
     aurral:
         image: ghcr.io/lklynet/aurral:latest
         container_name: aurral
-        restart: unless-stopped
+        restart: on-failure
         ports:
             - "3001:3001"
         environment:

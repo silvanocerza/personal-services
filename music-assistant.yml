@@ -7,7 +7,7 @@ services:
         volumes:
             - "${COMMON_STORAGE?error}/config/music-assistant:/data"
             - "${COMMON_STORAGE?error}/data/media/music:/music:ro"
-        restart: unless-stopped
+        restart: on-failure
         network_mode: "host"
 
     music-assistant-proxy:

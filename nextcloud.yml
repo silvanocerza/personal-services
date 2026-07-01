@@ -11,7 +11,7 @@ services:
             - "${COMMON_STORAGE?error}/data/nextcloud:/data"
         ports:
             - "8085:80"
-        restart: unless-stopped
+        restart: on-failure
         labels:
             - "traefik.enable=true"
             - "traefik.http.routers.nextcloud.rule=Host(`nextcloud.${MAIN_ENDPOINT?error}`)"

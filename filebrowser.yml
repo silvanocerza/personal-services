@@ -12,7 +12,7 @@ services:
             - "${COMMON_STORAGE?error}/:/srv"
         ports:
             - "8087:80"
-        restart: unless-stopped
+        restart: on-failure
         labels:
             - "traefik.enable=true"
             - "traefik.http.routers.filebrowser.rule=Host(`filebrowser.${MAIN_ENDPOINT?error}`)"
