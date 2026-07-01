@@ -31,4 +31,3 @@ services:
 
 networks:
     traefik-net:
-        external: true

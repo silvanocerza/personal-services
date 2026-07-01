@@ -1,0 +1,18 @@
+include:
+    - filebrowser.yml
+    - flaresolverr.yml
+    - homarr.yml
+    - home-assistant.yml
+    - jellyfin.yml
+    - lidarr.yml
+    - metadata-remote.yml
+    - music-assistant.yml
+    - navidrome.yml
+    - nextcloud.yml
+    - prowlarr.yml
+    - qbittorrent.yml
+    - radarr.yml
+    - scrutiny.yml
+    - sonarr.yml
+    - traefik.yml
+    - watchtower.yml
