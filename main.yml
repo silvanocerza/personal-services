@@ -16,3 +16,4 @@ include:
     - sonarr.yml
     - traefik.yml
     - watchtower.yml
+    - immich.yml
