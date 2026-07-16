@@ -7,6 +7,9 @@ services:
       - "--providers.docker=true"
       - "--providers.docker.exposedbydefault=false"
       - "--entryPoints.web.address=:80"
+      - "--entryPoints.web.transport.respondingTimeouts.readTimeout=0"
+      - "--entryPoints.web.transport.respondingTimeouts.writeTimeout=0"
+      - "--entryPoints.web.transport.respondingTimeouts.idleTimeout=0"
     ports:
       - "80:80"
       - "8080:8080"
