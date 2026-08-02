@@ -1,0 +1,31 @@
+services:
+    peanut:
+        image: brandawg93/peanut:latest
+        container_name: peanut
+        restart: unless-stopped
+        ports:
+            - "8089:8080"
+        environment:
+            - PUID=${PUID?error}
+            - PGID=${PGID?error}
+            - UMASK=${UMASK?error}
+            - TZ=${TIMEZONE:-Etc/UTC}
+            - WEB_PORT=8080
+            - WEB_USERNAME=${PEANUT_USERNAME?error}
+            - WEB_PASSWORD=${PEANUT_PASSWORD?error}
+        volumes:
+            - "${COMMON_STORAGE?error}/config/peanut:/config"
+        labels:
+            - "traefik.enable=true"
+            - "traefik.http.routers.peanut.rule=Host(`peanut.${MAIN_ENDPOINT?error}`)"
+            - "traefik.http.routers.peanut.entrypoints=web"
+            - "traefik.http.services.peanut.loadbalancer.server.port=8080"
+            - "traefik.docker.network=traefik-net"
+        networks:
+            - traefik-net
+        extra_hosts:
+            - "host.docker.internal:host-gateway"
+
+networks:
+    traefik-net:
+        external: true
