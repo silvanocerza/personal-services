@@ -19,7 +19,7 @@ services:
         depends_on:
             - immich-redis
             - immich-database
-        restart: unless-stopped
+        restart: on-failure
         healthcheck:
             disable: false
         labels:
@@ -40,7 +40,7 @@ services:
             - "${COMMON_STORAGE?error}/config/immich/model-cache:/cache"
         environment:
             - TZ=${TIMEZONE:-Etc/UTC}
-        restart: unless-stopped
+        restart: on-failure
         healthcheck:
             disable: false
         networks:
@@ -51,7 +51,7 @@ services:
         image: docker.io/valkey/valkey:9@sha256:4963247afc4cd33c7d3b2d2816b9f7f8eeebab148d29056c2ca4d7cbc966f2d9
         healthcheck:
             test: redis-cli ping || exit 1
-        restart: unless-stopped
+        restart: on-failure
         networks:
             - immich-internal
 
@@ -67,7 +67,7 @@ services:
             # Do not edit the next line. If you want to change the database storage location, edit COMMON_STORAGE in the .env file
             - "${COMMON_STORAGE?error}/config/immich/postgres:/var/lib/postgresql/data"
         shm_size: 128mb
-        restart: unless-stopped
+        restart: on-failure 
         healthcheck:
             disable: false
         networks:

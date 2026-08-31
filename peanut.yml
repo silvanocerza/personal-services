@@ -2,7 +2,7 @@ services:
     peanut:
         image: brandawg93/peanut:latest
         container_name: peanut
-        restart: unless-stopped
+        restart: on-failure
         ports:
             - "8089:8080"
         environment:
