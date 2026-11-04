@@ -40,6 +40,7 @@ services:
             - "${COMMON_STORAGE?error}/config/immich/model-cache:/cache"
         environment:
             - TZ=${TIMEZONE:-Etc/UTC}
+            - ORT_DISABLE_TELEMETRY=1
         restart: on-failure
         healthcheck:
             disable: false
