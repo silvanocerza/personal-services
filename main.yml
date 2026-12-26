@@ -18,3 +18,4 @@ include:
     - watchtower.yml
     - immich.yml
     - peanut.yml
+    - searxng.yml

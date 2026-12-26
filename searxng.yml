@@ -1,0 +1,56 @@
+services:
+    searxng:
+        container_name: searxng
+        image: docker.io/searxng/searxng:${SEARXNG_VERSION:-latest}
+        restart: unless-stopped
+
+        environment:
+            - SEARXNG_BASE_URL=https://search.${MAIN_ENDPOINT}/
+            - SEARXNG_SECRET=${SEARXNG_SECRET?error}
+            - SEARXNG_VALKEY_URL=valkey://searxng-valkey:6379/0
+            - TZ=${TIMEZONE:-Etc/UTC}
+
+        volumes:
+            - ${COMMON_STORAGE}/config/searxng:/etc/searxng
+            - ${COMMON_STORAGE}/data/searxng:/var/cache/searxng
+
+        labels:
+            - "traefik.enable=true"
+            - "traefik.http.routers.searxng.rule=Host(`search.${MAIN_ENDPOINT}`)"
+            - "traefik.http.routers.searxng.entrypoints=web"
+            - "traefik.http.services.searxng.loadbalancer.server.port=8080"
+            - "traefik.docker.network=traefik-net"
+
+        networks:
+            - traefik-net
+            - searxng-internal
+
+        depends_on:
+            searxng-valkey:
+                condition: service_healthy
+
+    searxng-valkey:
+        container_name: searxng-valkey
+        image: docker.io/valkey/valkey:9-alpine
+        restart: unless-stopped
+
+        command: valkey-server --save 300 1 --save 60 1000 --loglevel warning
+
+        volumes:
+            - ${COMMON_STORAGE}/data/searxng-valkey:/data
+
+        networks:
+            - searxng-internal
+
+        healthcheck:
+            test: ["CMD", "valkey-cli", "ping"]
+            interval: 10s
+            timeout: 5s
+            retries: 5
+            start_period: 5s
+
+networks:
+    traefik-net:
+        external: true
+    searxng-internal:
+        internal: true
