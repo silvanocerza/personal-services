@@ -17,3 +17,4 @@ include:
     - traefik.yml
     - watchtower.yml
     - immich.yml
+    - peanut.yml
